@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title
+    data-title-fr="Assistance — Bouge: Montreal Snow Alerts"
+    data-title-en="Support — Bouge: Montreal Snow Alerts">
+    Assistance — Bouge: Montreal Snow Alerts
+  </title>
+  <meta name="description" content="Centre d’assistance et dépannage pour Bouge: Montreal Snow Alerts." />
+  <meta name="theme-color" content="#070d1e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Bouge">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+          </svg>
+        </span>
+        <span>
+          Bouge
+          <span class="brand-sub">Montreal Snow Alerts</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="lang-fr">Accueil</a>
+        <a href="index.html" class="lang-en">Home</a>
+        <a href="support.html" class="active lang-fr">Assistance</a>
+        <a href="support.html" class="active lang-en">Support</a>
+        <a href="privacy.html" class="lang-fr">Confidentialité</a>
+        <a href="privacy.html" class="lang-en">Privacy</a>
+        <a href="terms.html" class="lang-fr">Conditions</a>
+        <a href="terms.html" class="lang-en">Terms</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="lang-fr">Centre d’assistance</h1>
+      <h1 class="lang-en">Support Center</h1>
+      <p class="lang-fr">
+        Besoin d’aide avec Bouge, les notifications de déneigement ou un problème technique? Nous sommes là pour vous aider.
+      </p>
+      <p class="lang-en">
+        Need help with Bouge, snow removal alerts, or a technical issue? We are here to help.
+      </p>
+    </div>
+  </section>
+
+  <main class="legal-layout">
+    <div class="support-grid">
+      <div class="support-card">
+        <h2 class="lang-fr">Nous contacter par courriel</h2>
+        <h2 class="lang-en">Contact Us by Email</h2>
+        <p class="lang-fr">
+          Signalez un bogue, posez une question ou envoyez une suggestion d’amélioration. Délai de réponse habituel : 24 à 48 heures.
+        </p>
+        <p class="lang-en">
+          Report a bug, ask a question, or suggest a feature. Typical response time: 24 to 48 hours.
+        </p>
+        <!-- TODO: Thay support@bouge-mtl.app bằng email hỗ trợ thật của bạn -->
+        <a href="mailto:support@bouge-mtl.app?subject=Support%20Bouge%20iOS" class="btn btn-primary btn-sm">
+          support@bouge-mtl.app
+        </a>
+      </div>
+
+      <div class="support-card">
+        <h2 class="lang-fr">Votre voiture a été remorquée?</h2>
+        <h2 class="lang-en">Was Your Car Towed?</h2>
+        <p class="lang-fr">
+          Bouge ne gère pas les remorquages. Pour localiser votre véhicule immédiatement à Montréal, utilisez le service officiel <strong>Info-Remorquage</strong> ou appelez le <strong>514-868-3737</strong>.
+        </p>
+        <p class="lang-en">
+          Bouge does not operate towing services. To locate a towed vehicle immediately in Montreal, use the official <strong>Info-Remorquage</strong> lookup or call <strong>514-868-3737</strong>.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://montreal.ca/sujets/info-remorquage" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm lang-fr">
+            Ouvrir Info-Remorquage
+          </a>
+          <a href="https://montreal.ca/en/find-a-towed-car" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm lang-en">
+            Open Info-Remorquage
+          </a>
+          <a href="tel:5148683737" class="btn btn-sm" style="border-color: var(--slate-300); color: var(--navy-900);">
+            514-868-3737
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="lang-fr" style="margin-top: 0;">Dépannage rapide</h2>
+    <h2 class="lang-en" style="margin-top: 0;">Quick Troubleshooting</h2>
+
+    <div class="faq-list" style="max-width: 100%; margin-top: 16px;">
+      <details class="faq-item" open>
+        <summary>
+          <span class="lang-fr">Je ne reçois pas les alertes de déneigement</span>
+          <span class="lang-en">I am not receiving snow removal notifications</span>
+        </summary>
+        <p class="lang-fr">
+          1) Vérifiez dans <strong>Réglages iOS → Notifications → Bouge</strong> que l’option <em>Autoriser les notifications</em> est activée.<br />
+          2) Assurez-vous que votre mode Concentration (<em>Ne pas déranger</em>) ne masque pas les notifications de Bouge.<br />
+          3) Vérifiez que votre stationnement est bien enregistré sur le bon côté de rue dans l’application.
+        </p>
+        <p class="lang-en">
+          1) Open <strong>iOS Settings → Notifications → Bouge</strong> and confirm <em>Allow Notifications</em> is turned on.<br />
+          2) Check that Focus / Do Not Disturb mode is not silencing Bouge alerts.<br />
+          3) Confirm your parked car is currently pinned to the correct side of the street in the app.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="lang-fr">L’app a sélectionné le mauvais côté de la rue</span>
+          <span class="lang-en">The app picked the opposite side of the street</span>
+        </summary>
+        <p class="lang-fr">
+          Entre des immeubles élevés ou par temps nuageux, le GPS d’un iPhone peut avoir une marge d’erreur de quelques mètres. Vérifiez toujours le côté de rue affiché juste après avoir épinglé votre auto et ajustez la position si nécessaire.
+        </p>
+        <p class="lang-en">
+          Near tall buildings or in heavy snow, iPhone GPS can drift by several meters. Always check the street side shown right after pinning your car and adjust your pin manually if needed.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="lang-fr">Pourquoi ma rue indique-t-elle « Non planifié » alors qu’il y a des pancartes orange?</span>
+          <span class="lang-en">Why does my street show “Not scheduled” when orange signs are posted?</span>
+        </summary>
+        <p class="lang-fr">
+          Les données ouvertes de la Ville de Montréal peuvent parfois accuser un léger retard par rapport à la pose physique des pancartes dans un arrondissement. <strong>Fiez-vous toujours en priorité aux pancartes orange sur place.</strong>
+        </p>
+        <p class="lang-en">
+          City of Montreal open data can occasionally lag behind physical sign installation in a borough. <strong>Always follow posted orange street signs first.</strong>
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="lang-fr">Comment demander la suppression de mes données?</span>
+          <span class="lang-en">How do I request deletion of my data?</span>
+        </summary>
+        <p class="lang-fr">
+          Bouge ne crée pas de compte personnel. Vous pouvez supprimer votre emplacement directement dans l’app ou désinstaller l’app, ou encore nous écrire à <a href="mailto:support@bouge-mtl.app" class="inline-link">support@bouge-mtl.app</a>. Consultez notre <a href="privacy.html" class="inline-link">Politique de confidentialité</a> pour plus de détails.
+        </p>
+        <p class="lang-en">
+          Bouge does not create user accounts. You can clear your saved parking spot inside the app, uninstall the app, or email <a href="mailto:support@bouge-mtl.app" class="inline-link">support@bouge-mtl.app</a>. See our <a href="privacy.html" class="inline-link">Privacy Policy</a> for details.
+        </p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: 0; padding-top: 0;">
+        <span>© 2026 Bouge: Montreal Snow Alerts</span>
+        <span>
+          <a href="index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a> ·
+          <a href="privacy.html"><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy Policy</span></a> ·
+          <a href="terms.html"><span class="lang-fr">Conditions d’utilisation</span><span class="lang-en">Terms of Use</span></a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

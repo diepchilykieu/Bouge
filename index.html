@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title
+    data-title-fr="Bouge — Alertes de déneigement et stationnement à Montréal"
+    data-title-en="Bouge: Montreal Snow Alerts — Street Parking & Snow Removal">
+    Bouge — Alertes de déneigement et stationnement à Montréal
+  </title>
+  <meta
+    name="description"
+    content="Évitez le remorquage cet hiver à Montréal. Enregistrez votre stationnement en un geste et recevez des alertes en temps réel lorsqu’un déneigement est planifié, en cours ou replanifié." />
+  <meta name="theme-color" content="#070d1e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Bouge">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+          </svg>
+        </span>
+        <span>
+          Bouge
+          <span class="brand-sub">Montreal Snow Alerts</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" class="lang-fr">Fonctionnalités</a>
+        <a href="#features" class="lang-en">Features</a>
+        <a href="#how-it-works" class="lang-fr">Comment ça marche</a>
+        <a href="#how-it-works" class="lang-en">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="support.html" class="lang-fr">Assistance</a>
+        <a href="support.html" class="lang-en">Support</a>
+        <a href="privacy.html" class="lang-fr">Confidentialité</a>
+        <a href="privacy.html" class="lang-en">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <!-- TODO: Thay #download bằng link Apple App Store thật sau khi app lên sóng -->
+        <a href="#download" class="btn btn-primary btn-sm">
+          <span class="lang-fr">Télécharger</span>
+          <span class="lang-en">Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span class="lang-fr">Données ouvertes · Ville de Montréal</span>
+            <span class="lang-en">Powered by City of Montreal Open Data</span>
+          </div>
+
+          <h1 class="lang-fr">
+            Évitez le <span class="accent">remorquage</span> cet hiver à Montréal.
+          </h1>
+          <h1 class="lang-en">
+            Avoid winter <span class="accent">towing</span> in Montreal.
+          </h1>
+
+          <p class="hero-lead lang-fr">
+            Enregistrez l’emplacement de votre stationnement en un geste et recevez des alertes fiables dès qu’un chargement de la neige est planifié, en cours ou replanifié sur votre côté de rue.
+          </p>
+          <p class="hero-lead lang-en">
+            Save your parked car’s spot in one tap and get timely push alerts whenever street snow removal is scheduled, starting, or rescheduled on your side of the street.
+          </p>
+
+          <div class="hero-cta">
+            <!-- TODO: Thay href="#" bằng URL App Store của bạn: https://apps.apple.com/app/idXXXXXXXXX -->
+            <a href="#download" class="btn btn-primary">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.52 2.83-1.33z"/>
+              </svg>
+              <span class="lang-fr">Télécharger sur l’App Store</span>
+              <span class="lang-en">Download on the App Store</span>
+            </a>
+            <a href="#how-it-works" class="btn btn-secondary">
+              <span class="lang-fr">Voir comment ça marche</span>
+              <span class="lang-en">See how it works</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span>
+              ✓ <span class="lang-fr">Aucun compte requis</span><span class="lang-en">No account required</span>
+            </span>
+            <span>
+              ✓ <span class="lang-fr">Heure locale de Montréal</span><span class="lang-en">Montreal local time</span>
+            </span>
+            <span>
+              ✓ <span class="lang-fr">Alertes de replanification</span><span class="lang-en">Reschedule warnings</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive iPhone Preview -->
+        <div class="phone-stage">
+          <div class="iphone-frame" aria-label="Bouge iOS app interactive preview">
+            <div class="iphone-screen">
+              <div class="iphone-top">
+                <span>17:42</span>
+                <div class="dynamic-island" aria-hidden="true"></div>
+                <span>5G</span>
+              </div>
+
+              <div class="push-banner">
+                <div class="push-icon" aria-hidden="true">❄️</div>
+                <div>
+                  <div class="push-meta">
+                    <strong>Bouge</strong>
+                    <span class="lang-fr">maintenant</span>
+                    <span class="lang-en">now</span>
+                  </div>
+                  <div class="push-title" id="demo-push-title">Déneigement planifié</div>
+                  <div class="push-body" id="demo-push-body">Rue Saint-Denis (côté est) : déplacez votre auto avant 19 h.</div>
+                </div>
+              </div>
+
+              <div class="parked-card">
+                <div>
+                  <div class="status-pill scheduled" id="demo-pill">● Planifié</div>
+                  <h2 class="street-name">Rue Saint-Denis</h2>
+                  <p class="street-sub">
+                    <span class="lang-fr">Plateau-Mont-Royal · Côté est (entre Rachel et Duluth)</span>
+                    <span class="lang-en">Plateau-Mont-Royal · East side (between Rachel &amp; Duluth)</span>
+                  </p>
+
+                  <div class="time-box">
+                    <div class="time-label" id="demo-time-label">Fenêtre de chargement (heure de Montréal)</div>
+                    <div class="time-value" id="demo-time-value">Aujourd’hui, 19 h 00 – 7 h 00</div>
+                  </div>
+                </div>
+
+                <div class="sign-reminder" id="demo-note">
+                  Vérifiez toujours les pancartes orange sur place — elles ont préséance sur l’application.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls" role="group" aria-label="Simulate snow removal status">
+            <button type="button" class="demo-chip active" data-demo-state="scheduled">
+              <span class="lang-fr">Planifié</span><span class="lang-en">Scheduled</span>
+            </button>
+            <button type="button" class="demo-chip" data-demo-state="rescheduled">
+              <span class="lang-fr">Replanifié</span><span class="lang-en">Rescheduled</span>
+            </button>
+            <button type="button" class="demo-chip" data-demo-state="loading">
+              <span class="lang-fr">En cours</span><span class="lang-en">Loading</span>
+            </button>
+            <button type="button" class="demo-chip" data-demo-state="plowed">
+              <span class="lang-fr">Déneigé</span><span class="lang-en">Plowed</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <span class="lang-fr">Pensé pour l’hiver montréalais</span>
+            <span class="lang-en">Built for Montreal winters</span>
+          </span>
+          <h2 class="lang-fr">L’essentiel pour ne plus jamais vous faire remorquer</h2>
+          <h2 class="lang-en">Everything you need to avoid winter towing</h2>
+          <p class="lang-fr">
+            Pas d’interface lourde ni de compte à créer. Bouge va droit au but : suivre votre côté de rue et vous avertir au bon moment.
+          </p>
+          <p class="lang-en">
+            No cluttered menus or mandatory accounts. Bouge stays laser-focused on watching your street side and alerting you in time.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Stationnement enregistré en un geste</h3>
+            <h3 class="lang-en">Pin your parked car in one tap</h3>
+            <p class="lang-fr">
+              Sauvegardez l’emplacement de votre véhicule en quelques secondes pour surveiller automatiquement le bon côté de rue à Montréal.
+            </p>
+            <p class="lang-en">
+              Save where you parked in seconds so Bouge automatically monitors the exact side of the street where your car is parked.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Alertes en temps réel</h3>
+            <h3 class="lang-en">Real-time snow removal alerts</h3>
+            <p class="lang-fr">
+              Recevez une notification dès qu’une opération de chargement de la neige est planifiée sur votre rue ou qu’elle est en cours.
+            </p>
+            <p class="lang-en">
+              Get push notifications as soon as snow loading is scheduled for your street, before operations start, and when crews begin loading.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Détection des replanifications</h3>
+            <h3 class="lang-en">Rescheduled operation warnings</h3>
+            <p class="lang-fr">
+              Un déneigement reporté est la cause #1 de remorquage surprise. Bouge vous alerte clairement dès que l’horaire change ou reste à confirmer.
+            </p>
+            <p class="lang-en">
+              Rescheduled snow removal is the #1 cause of surprise tows. Bouge clearly flags schedule changes and pending reschedules immediately.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Horaires clairs à l’heure de Montréal</h3>
+            <h3 class="lang-en">Clear Montreal local time</h3>
+            <p class="lang-fr">
+              Tous les statuts — enneigé, planifié, chargement en cours, replanifié ou déneigé — s’affichent directement selon les plages locales (7 h, 19 h).
+            </p>
+            <p class="lang-en">
+              Every street state — snow-covered, scheduled, loading, rescheduled, or plowed — displays clearly in local Montreal windows (7 AM / 7 PM).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Respectueux de votre vie privée</h3>
+            <h3 class="lang-en">Privacy-first by design</h3>
+            <p class="lang-fr">
+              Aucun compte obligatoire, aucune publicité envahissante et aucun suivi publicitaire tiers. Votre position sert uniquement à surveiller votre rue.
+            </p>
+            <p class="lang-en">
+              No forced sign-ups, no ad tracking, and no data selling. Your parked location is used strictly to watch snow operations for your street.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <h3 class="lang-fr">Statuts transparents et honnêtes</h3>
+            <h3 class="lang-en">Honest, transparent status</h3>
+            <p class="lang-fr">
+              Bouge affiche l’heure de la dernière mise à jour et ne prétend jamais qu’une rue non planifiée est garantie sans danger.
+            </p>
+            <p class="lang-en">
+              Bouge shows the last update timestamp and never claims an unscheduled street is guaranteed safe — keeping you informed, not misled.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <span class="lang-fr">Simple comme 1-2-3</span>
+            <span class="lang-en">Simple as 1-2-3</span>
+          </span>
+          <h2 class="lang-fr">Comment fonctionne Bouge</h2>
+          <h2 class="lang-en">How Bouge works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="lang-fr">Stationnez et épinglez votre auto</h3>
+            <h3 class="lang-en">Park and pin your car</h3>
+            <p class="lang-fr">
+              Dès que vous garez votre voiture dans une rue de Montréal, ouvrez Bouge et sauvegardez votre emplacement en un geste.
+            </p>
+            <p class="lang-en">
+              Whenever you park on a Montreal street, open Bouge and save your spot in a single tap.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="lang-fr">Bouge surveille votre côté de rue</h3>
+            <h3 class="lang-en">Bouge watches your street side</h3>
+            <p class="lang-fr">
+              Nos serveurs suivent en continu les mises à jour de planification du déneigement publiées par la Ville de Montréal.
+            </p>
+            <p class="lang-en">
+              Our backend continuously tracks snow-removal planning updates published through City of Montreal open data.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="lang-fr">Déplacez votre auto au bon moment</h3>
+            <h3 class="lang-en">Move your car on time</h3>
+            <p class="lang-fr">
+              Recevez une alerte claire dès qu’un chargement est planifié, replanifié ou en cours — et évitez la remorqueuse.
+            </p>
+            <p class="lang-en">
+              Receive clear alerts as soon as loading is scheduled, rescheduled, or active — and skip the tow truck.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Important Disclaimer -->
+    <section class="section">
+      <div class="container">
+        <div class="notice-banner">
+          <h3 class="lang-fr">Avis important concernant la signalisation à Montréal</h3>
+          <h3 class="lang-en">Important Notice Regarding Montreal Street Signs</h3>
+          <p class="lang-fr">
+            Bouge est une application indépendante utilisant les <strong>données ouvertes de la Ville de Montréal</strong> et n’est ni affiliée ni approuvée par la Ville de Montréal. Les horaires et notifications sont fournis à titre indicatif seulement. <strong>En tout temps, les panneaux de signalisation et les pancartes orange installés dans la rue ont préséance</strong> sur les informations affichées dans l’application.
+          </p>
+          <p class="lang-en">
+            Bouge is an independent application powered by <strong>City of Montreal open data</strong> and is not affiliated with or endorsed by the City of Montreal. Schedules and notifications are provided for informational purposes only. <strong>Physical street signs and temporary orange snow-removal signs always take legal precedence</strong> over information shown in the app.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="lang-fr">Questions fréquentes</h2>
+          <h2 class="lang-en">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span class="lang-fr">D’où proviennent les données de déneigement?</span>
+              <span class="lang-en">Where does the snow removal data come from?</span>
+            </summary>
+            <p class="lang-fr">
+              Bouge utilise les données ouvertes officielles de planification du déneigement publiées par la Ville de Montréal (Données ouvertes de la Ville de Montréal), couvrant les opérations hivernales généralement du 15 novembre au 15 avril.
+            </p>
+            <p class="lang-en">
+              Bouge uses official snow-removal planning data published via City of Montreal Open Data (Données ouvertes de la Ville de Montréal), covering seasonal operations typically active from November 15 to April 15.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="lang-fr">Puis-je me fier uniquement aux notifications de l’app?</span>
+              <span class="lang-en">Can I rely solely on app notifications?</span>
+            </summary>
+            <p class="lang-fr">
+              Non. Les règlements municipaux prévoient que les panneaux physiques et les pancartes orange de déneigement ont toujours force de loi. Utilisez Bouge comme un système d’alerte précoce pratique et vérifiez toujours la signalisation dans votre rue.
+            </p>
+            <p class="lang-en">
+              No. Municipal bylaws establish that physical street signs and orange no-parking signs always take legal precedence. Use Bouge as a convenient early-warning companion and always check posted signage on your street.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="lang-fr">Dois-je créer un compte pour utiliser Bouge?</span>
+              <span class="lang-en">Do I need to create an account to use Bouge?</span>
+            </summary>
+            <p class="lang-fr">
+              Non. Vous pouvez enregistrer votre stationnement et recevoir des alertes sans créer de compte ni fournir de mot de passe.
+            </p>
+            <p class="lang-en">
+              No. You can save your parked car location and receive snow-removal alerts immediately without creating an account.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="lang-fr">Que faire si ma voiture a déjà été remorquée?</span>
+              <span class="lang-en">What if my car has already been towed?</span>
+            </summary>
+            <p class="lang-fr">
+              Consultez immédiatement le service officiel <strong>Info-Remorquage</strong> de la Ville de Montréal sur <a href="https://montreal.ca/sujets/info-remorquage" target="_blank" rel="noopener noreferrer" class="inline-link">montreal.ca</a> ou composez le <strong>514-868-3737</strong> (24 h/24).
+            </p>
+            <p class="lang-en">
+              Check the official City of Montreal <strong>Info-Remorquage</strong> lookup tool at <a href="https://montreal.ca/en/find-a-towed-car" target="_blank" rel="noopener noreferrer" class="inline-link">montreal.ca</a> or call <strong>514-868-3737</strong> (24/7).
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="cta-box">
+          <h2 class="lang-fr">Passez l’hiver à Montréal l’esprit tranquille</h2>
+          <h2 class="lang-en">Get through Montreal winter stress-free</h2>
+          <p class="lang-fr">
+            Téléchargez Bouge sur iPhone et recevez des alertes claires avant le passage des remorqueuses.
+          </p>
+          <p class="lang-en">
+            Download Bouge for iPhone and get timely alerts before the tow trucks roll through your street.
+          </p>
+          <!-- TODO: Thay href="#" bằng link App Store chính thức của bạn -->
+          <a href="#" class="btn btn-primary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.52 2.83-1.33z"/>
+            </svg>
+            <span class="lang-fr">Disponible sur l’App Store (iOS)</span>
+            <span class="lang-en">Available on the App Store (iOS)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07" />
+              </svg>
+            </span>
+            <span>Bouge: Montreal Snow Alerts</span>
+          </div>
+          <p class="lang-fr" style="margin: 0; font-size: 0.9rem; max-width: 340px;">
+            Application indépendante d’alertes de déneigement pour les automobilistes de Montréal. Utilise les données ouvertes de la Ville de Montréal.
+          </p>
+          <p class="lang-en" style="margin: 0; font-size: 0.9rem; max-width: 340px;">
+            Independent snow-removal alert app for Montreal drivers. Powered by City of Montreal open data.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="lang-fr">Application</h4>
+          <h4 class="lang-en">Product</h4>
+          <ul>
+            <li><a href="#features"><span class="lang-fr">Fonctionnalités</span><span class="lang-en">Features</span></a></li>
+            <li><a href="#how-it-works"><span class="lang-fr">Comment ça marche</span><span class="lang-en">How it works</span></a></li>
+            <li><a href="support.html"><span class="lang-fr">Centre d’assistance</span><span class="lang-en">Support Center</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="lang-fr">Légal</h4>
+          <h4 class="lang-en">Legal</h4>
+          <ul>
+            <li><a href="privacy.html"><span class="lang-fr">Politique de confidentialité</span><span class="lang-en">Privacy Policy</span></a></li>
+            <li><a href="terms.html"><span class="lang-fr">Conditions d’utilisation</span><span class="lang-en">Terms of Use</span></a></li>
+            <li><a href="mailto:support@bouge-mtl.app">support@bouge-mtl.app</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Bouge. <span class="lang-fr">Tous droits réservés.</span><span class="lang-en">All rights reserved.</span></span>
+        <span class="lang-fr">Données ouvertes · Ville de Montréal (CC BY 4.0)</span>
+        <span class="lang-en">Open Data · City of Montreal (CC BY 4.0)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
