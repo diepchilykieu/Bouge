@@ -13,7 +13,961 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+/* ==========================================================================
+   Bouge: Montreal Snow Alerts — Website Design System
+   Palette: Arctic Midnight Navy + Crisp Snow White + Montreal Sign Orange
+   ========================================================================== */
+
+:root {
+  --navy-950: #070d1e;
+  --navy-900: #0c152e;
+  --navy-800: #132145;
+  --navy-700: #1d3161;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --snow-50: #f8fafd;
+  --white: #ffffff;
+
+  /* Montreal Orange Snow Sign */
+  --orange-500: #ff6b1a;
+  --orange-600: #e5580c;
+  --orange-100: #fff1e8;
+
+  /* Status tokens */
+  --status-plowed: #10b981;
+  --status-scheduled: #f59e0b;
+  --status-rescheduled: #ff6b1a;
+  --status-loading: #ef4444;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(12, 21, 46, 0.06);
+  --shadow-md: 0 12px 32px rgba(12, 21, 46, 0.08);
+  --shadow-lg: 0 24px 60px rgba(7, 13, 30, 0.35);
+
+  --container: 1120px;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--navy-900);
+  background: var(--white);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Bilingual Visibility Controls */
+html[data-lang="fr"] .lang-en,
+html[data-lang="en"] .lang-fr {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Navigation Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 13, 30, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--orange-500), #ff8f4c);
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(255, 107, 26, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-sub {
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  display: block;
+  line-height: 1.1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-btn.active {
+  background: var(--white);
+  color: var(--navy-900);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--orange-500);
+  color: var(--white);
+  box-shadow: 0 10px 24px rgba(255, 107, 26, 0.32);
+}
+
+.btn-primary:hover {
+  background: var(--orange-600);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-dark {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background: var(--navy-800);
+}
+
+.btn-sm {
+  padding: 9px 15px;
+  font-size: 0.85rem;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(255, 107, 26, 0.18), transparent 42%),
+    radial-gradient(circle at 12% 80%, rgba(59, 130, 246, 0.16), transparent 45%),
+    linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  color: var(--white);
+  padding: 72px 0 88px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 56px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 107, 26, 0.14);
+  border: 1px solid rgba(255, 107, 26, 0.35);
+  color: #ffb284;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange-500);
+  box-shadow: 0 0 10px var(--orange-500);
+}
+
+.hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(2.25rem, 4.4vw, 3.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.hero h1 .accent {
+  color: var(--orange-500);
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 30px;
+  max-width: 540px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hero-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Interactive iPhone Mockup */
+.phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.iphone-frame {
+  width: 318px;
+  background: #0e1628;
+  border-radius: 46px;
+  padding: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.iphone-screen {
+  background: linear-gradient(180deg, #101b36 0%, #0b1326 100%);
+  border-radius: 36px;
+  padding: 14px 16px 20px;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.iphone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2px 6px;
+}
+
+.dynamic-island {
+  width: 86px;
+  height: 24px;
+  background: #000;
+  border-radius: 999px;
+}
+
+.push-banner {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 11px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  transition: all 0.25s ease;
+}
+
+.push-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--orange-500);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+
+.push-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 2px;
+}
+
+.push-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.push-body {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.35;
+}
+
+.parked-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 20px;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.status-pill.scheduled {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.status-pill.rescheduled {
+  background: rgba(255, 107, 26, 0.22);
+  color: #ffb284;
+}
+
+.status-pill.loading {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.status-pill.plowed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.street-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--white);
+  margin: 0 0 2px;
+}
+
+.street-sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 14px;
+}
+
+.time-box {
+  background: rgba(7, 13, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.time-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 3px;
+}
+
+.time-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.sign-reminder {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 107, 26, 0.09);
+  border-left: 3px solid var(--orange-500);
+  padding: 8px 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.demo-chip {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.demo-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.demo-chip.active {
+  background: var(--orange-500);
+  border-color: var(--orange-500);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Content Sections
+   ========================================================================== */
+.section {
+  padding: 84px 0;
+}
+
+.section-alt {
+  background: var(--snow-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.section-header {
+  max-width: 660px;
+  margin: 0 auto 52px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--orange-500);
+  margin-bottom: 10px;
+}
+
+.section-header h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 1.04rem;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--orange-100);
+  color: var(--orange-600);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+/* Steps Grid */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.step-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  position: relative;
+}
+
+.step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--white);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.step-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.step-card p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+/* Disclaimer Callout */
+.notice-banner {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-left: 5px solid var(--orange-500);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.notice-banner h3 {
+  margin: 0 0 8px;
+  color: #9a3412;
+  font-size: 1.05rem;
+}
+
+.notice-banner p {
+  margin: 0;
+  color: #7c2d12;
+  font-size: 0.95rem;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  font-size: 1.02rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--orange-500);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+}
+
+/* Final CTA */
+.cta-box {
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 56px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.02em;
+}
+
+.cta-box p {
+  margin: 0 auto 28px;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.04rem;
+}
+
+/* ==========================================================================
+   Legal & Support Pages
+   ========================================================================== */
+.page-hero {
+  background: linear-gradient(180deg, var(--navy-950), var(--navy-900));
+  color: var(--white);
+  padding: 56px 0 48px;
+}
+
+.page-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.025em;
+}
+
+.page-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 680px;
+}
+
+.legal-meta {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.legal-layout {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.legal-card {
+  background: var(--snow-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 32px;
+}
+
+.legal-layout h2 {
+  margin: 36px 0 12px;
+  font-size: 1.32rem;
+  letter-spacing: -0.015em;
+  color: var(--navy-900);
+}
+
+.legal-layout h3 {
+  margin: 22px 0 8px;
+  font-size: 1.05rem;
+  color: var(--navy-800);
+}
+
+.legal-layout p,
+.legal-layout li {
+  color: var(--slate-700);
+  font-size: 0.97rem;
+}
+
+.legal-layout ul {
+  padding-left: 20px;
+  margin: 10px 0 18px;
+}
+
+.legal-layout li {
+  margin-bottom: 8px;
+}
+
+.legal-layout a.inline-link {
+  color: var(--orange-600);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.support-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.support-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+}
+
+.support-card p {
+  margin: 0 0 18px;
+  color: var(--slate-600);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--navy-950);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 52px 0 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 36px;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.footer-col a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 44px;
+  }
+
+  .hero-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta,
+  .hero-trust {
+    justify-content: center;
+  }
+
+  .features-grid,
+  .steps-grid,
+  .footer-grid,
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .iphone-frame {
+    width: 100%;
+    max-width: 318px;
+  }
+
+  .cta-box {
+    padding: 40px 22px;
+  }
+}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -178,6 +1132,165 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+/* ==========================================================================
+   Bouge Website — Bilingual Switcher (fr-CA / en-CA) & Interactive Mockup
+   ========================================================================== */
+(function () {
+  const STORAGE_KEY = "bouge_lang";
+
+  function getInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get("lang");
+    if (paramLang === "en" || paramLang === "fr") return paramLang;
+
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    if (saved === "en" || saved === "fr") return saved;
+
+    const browserLang = (navigator.language || "fr").toLowerCase();
+    return browserLang.startsWith("en") ? "en" : "fr";
+  }
+
+  function applyLang(lang) {
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.setAttribute("lang", lang === "fr" ? "fr-CA" : "en-CA");
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-set-lang") === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    // Update page title if bilingual data attributes exist
+    const titleEl = document.querySelector("title");
+    if (titleEl) {
+      const nextTitle = titleEl.getAttribute(`data-title-${lang}`);
+      if (nextTitle) titleEl.textContent = nextTitle;
+    }
+
+    // Re-render interactive phone demo if present on landing page
+    if (typeof window.__renderPhoneDemo === "function") {
+      window.__renderPhoneDemo(window.__activeDemoState || "scheduled", lang);
+    }
+  }
+
+  // Interactive Snow Status Demo (Landing Page only)
+  const DEMO_STATES = {
+    scheduled: {
+      fr: {
+        pill: "Planifié",
+        pushTitle: "Déneigement planifié",
+        pushBody: "Rue Saint-Denis (côté est) : déplacez votre auto avant 19 h.",
+        timeLabel: "Fenêtre de chargement (heure de Montréal)",
+        timeValue: "Aujourd’hui, 19 h 00 – 7 h 00",
+        note: "Vérifiez toujours les pancartes orange sur place — elles ont préséance sur l’application."
+      },
+      en: {
+        pill: "Scheduled",
+        pushTitle: "Snow removal scheduled",
+        pushBody: "Rue Saint-Denis (east side): move your car before 7:00 PM.",
+        timeLabel: "Snow-loading window (Montreal time)",
+        timeValue: "Today, 7:00 PM – 7:00 AM",
+        note: "Always check physical orange street signs — they always take precedence over the app."
+      }
+    },
+    rescheduled: {
+      fr: {
+        pill: "Replanifié",
+        pushTitle: "Horaire modifié — Replanifié",
+        pushBody: "Le chargement sur Rue Saint-Denis a été déplacé à demain 7 h 00.",
+        timeLabel: "Nouvelle fenêtre prévue",
+        timeValue: "Demain, 7 h 00 – 19 h 00",
+        note: "Les opérations replanifiées sont la cause #1 de remorquage. Bouge vous prévient dès que l’horaire change."
+      },
+      en: {
+        pill: "Rescheduled",
+        pushTitle: "Schedule updated — Rescheduled",
+        pushBody: "Snow loading on Rue Saint-Denis moved to tomorrow at 7:00 AM.",
+        timeLabel: "Updated loading window",
+        timeValue: "Tomorrow, 7:00 AM – 7:00 PM",
+        note: "Rescheduled operations are the #1 cause of surprise towing. Bouge alerts you immediately when times shift."
+      }
+    },
+    loading: {
+      fr: {
+        pill: "Chargement en cours",
+        pushTitle: "URGENT : Chargement en cours",
+        pushBody: "Les équipes déneigent votre côté de rue maintenant. Déplacez votre auto!",
+        timeLabel: "Statut en direct",
+        timeValue: "Opération active maintenant",
+        note: "Les remorqueuses passent souvent avant la souffleuse. Déplacez votre véhicule sans attendre."
+      },
+      en: {
+        pill: "Loading in progress",
+        pushTitle: "URGENT: Snow loading active",
+        pushBody: "Crews are clearing your side of the street right now. Move your car!",
+        timeLabel: "Live street status",
+        timeValue: "Operation active right now",
+        note: "Tow trucks often arrive ahead of snow blowers. Move your vehicle right away."
+      }
+    },
+    plowed: {
+      fr: {
+        pill: "Déneigé",
+        pushTitle: "Déneigement terminé",
+        pushBody: "Rue Saint-Denis (côté est) est marquée comme déneigée.",
+        timeLabel: "Dernière mise à jour",
+        timeValue: "Opération complétée à 22 h 15",
+        note: "Assurez-vous que les pancartes orange ont bien été retirées avant de stationner de nouveau."
+      },
+      en: {
+        pill: "Plowed",
+        pushTitle: "Snow removal complete",
+        pushBody: "Rue Saint-Denis (east side) is now marked as plowed.",
+        timeLabel: "Last update",
+        timeValue: "Completed at 10:15 PM",
+        note: "Confirm that temporary orange signs have been removed before parking again."
+      }
+    }
+  };
+
+  window.__activeDemoState = "scheduled";
+  window.__renderPhoneDemo = function (stateKey, lang) {
+    const pillEl = document.getElementById("demo-pill");
+    if (!pillEl) return;
+
+    const currentLang = lang || document.documentElement.getAttribute("data-lang") || "fr";
+    const data = (DEMO_STATES[stateKey] || DEMO_STATES.scheduled)[currentLang];
+    window.__activeDemoState = stateKey;
+
+    pillEl.className = `status-pill ${stateKey}`;
+    pillEl.textContent = `● ${data.pill}`;
+    document.getElementById("demo-push-title").textContent = data.pushTitle;
+    document.getElementById("demo-push-body").textContent = data.pushBody;
+    document.getElementById("demo-time-label").textContent = data.timeLabel;
+    document.getElementById("demo-time-value").textContent = data.timeValue;
+    document.getElementById("demo-note").textContent = data.note;
+
+    document.querySelectorAll(".demo-chip").forEach((chip) => {
+      chip.classList.toggle("active", chip.getAttribute("data-demo-state") === stateKey);
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const initialLang = getInitialLang();
+    applyLang(initialLang);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        applyLang(this.getAttribute("data-set-lang"));
+      });
+    });
+
+    document.querySelectorAll(".demo-chip").forEach((chip) => {
+      chip.addEventListener("click", function () {
+        window.__renderPhoneDemo(this.getAttribute("data-demo-state"));
+      });
+    });
+  });
+})();
+  </script>
 </body>
 </html>
